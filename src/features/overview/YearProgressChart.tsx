@@ -44,10 +44,10 @@ function dayOfYear(date: Date): number {
   return Math.floor(diff / 86400000);
 }
 
-// Maps a 1-based day-of-year to a Date in a leap year (2000) so that day 366
-// (Dec 31) is representable. Used only for axis/tooltip labels.
+// Maps days 1–365 to a non-leap year for accurate labels, with day 366
+// represented as Dec 31 in a leap year.
 function dayToLabelDate(day: number): Date {
-  return new Date(2000, 0, day);
+  return day === 366 ? new Date(2000, 11, 31) : new Date(2001, 0, day);
 }
 
 // Cumulative distance (km) indexed by day-of-year (1..366).

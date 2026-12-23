@@ -39,20 +39,6 @@ export interface StravaActivity {
   trainer: boolean;
 }
 
-export interface StravaStats {
-  recent_ride_totals: RideTotals;
-  ytd_ride_totals: RideTotals;
-  all_ride_totals: RideTotals;
-}
-
-interface RideTotals {
-  count: number;
-  distance: number;
-  moving_time: number;
-  elapsed_time: number;
-  elevation_gain: number;
-}
-
 // Precomputed dashboard-ready aggregate for a ride's power/HR/cadence
 // streams. The backend never ships raw per-second arrays for chart data —
 // only this small summary (see strava-api's stream-summary.service.ts).
@@ -72,30 +58,6 @@ export interface RideStreamSummary {
   powerZoneSeconds: number[] | null;
   hrZoneSeconds: number[] | null;
 }
-
-const EMPTY_STATS: StravaStats = {
-  recent_ride_totals: {
-    count: 0,
-    distance: 0,
-    moving_time: 0,
-    elapsed_time: 0,
-    elevation_gain: 0,
-  },
-  ytd_ride_totals: {
-    count: 0,
-    distance: 0,
-    moving_time: 0,
-    elapsed_time: 0,
-    elevation_gain: 0,
-  },
-  all_ride_totals: {
-    count: 0,
-    distance: 0,
-    moving_time: 0,
-    elapsed_time: 0,
-    elevation_gain: 0,
-  },
-};
 
 export interface AthleteZones {
   heart_rate: { zones: { min: number; max: number }[] };
@@ -122,10 +84,6 @@ async function apiFetch<T>(endpoint: string, fallback: T): Promise<T> {
 
 export function getAthlete(): Promise<StravaAthlete | null> {
   return apiFetch("/api/athlete", null);
-}
-
-export function getStats(): Promise<StravaStats> {
-  return apiFetch("/api/stats", EMPTY_STATS);
 }
 
 export function getActivities(): Promise<StravaActivity[]> {

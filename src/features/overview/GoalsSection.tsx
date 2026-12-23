@@ -1,9 +1,8 @@
-import { StravaActivity, StravaStats } from "../../api/api";
+import { StravaActivity } from "../../api/api";
 import { RadialProgress } from "./RadialProgress";
 
 interface GoalsSectionProps {
   activities: StravaActivity[];
-  stats: StravaStats;
 }
 
 function getThisWeekDistance(activities: StravaActivity[]): number {
@@ -42,10 +41,19 @@ function getThisMonthDistance(activities: StravaActivity[]): number {
     .reduce((sum, a) => sum + a.distance / 1000, 0);
 }
 
-export function GoalsSection({ activities, stats }: GoalsSectionProps) {
+export function GoalsSection({ activities }: GoalsSectionProps) {
   const weeklyDistance = getThisWeekDistance(activities);
   const monthlyDistance = getThisMonthDistance(activities);
-  const ytdDistance = stats.ytd_ride_totals.distance / 1000;
+  const yearStart = new Date(new Date().getFullYear(), 0, 1);
+  const ytdDistance = activities
+    .filter((a) => {
+      const isRide =
+        a.type === "Ride" ||
+        a.sport_type === "Ride" ||
+        a.type === "VirtualRide";
+      return isRide && new Date(a.start_date_local) >= yearStart;
+    })
+    .reduce((sum, a) => sum + a.distance / 1000, 0);
 
   const weeklyGoalKm = Number(import.meta.env.VITE_WEEKLY_GOAL_KM) || 150;
   const monthlyGoalKm = Number(import.meta.env.VITE_MONTHLY_GOAL_KM) || 650;

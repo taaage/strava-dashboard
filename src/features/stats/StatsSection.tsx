@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getStats, getActivities } from "../../api/api";
+import { getActivities } from "../../api/api";
 import { queryKeys } from "../../api/queryKeys";
 import {
   formatDistance,
@@ -9,16 +9,12 @@ import {
 import { StatCard, CardPlaceholder, Section, StatsGrid } from "../../shared";
 
 export function StatsSection() {
-  const { data: stats } = useQuery({
-    queryKey: queryKeys.stats,
-    queryFn: getStats,
-  });
   const { data: activities = [] } = useQuery({
     queryKey: queryKeys.activities,
     queryFn: getActivities,
   });
 
-  if (!stats || activities.length === 0) {
+  if (activities.length === 0) {
     return (
       <>
         <Section title="This year">
